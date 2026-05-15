@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Administrative penalties — Parks | City of London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* london.ca-inspired tokens (Be Vietnam Pro + forest green seen on live site) */
+      --col-green: #00483a;
+      --col-green-hover: #003529;
+      --col-accent: #00867a;
+      --col-link: #006b8f;
+      --col-navy-text: #1a2b2e;
+      --text: #222;
+      --muted: #464646;
+      --border: #d8dedc;
+      --bg-soft: #f4f7f6;
+      --error: #b00020;
+      --radius: 3px;
+      --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --violation-thumb: 172px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .site-header {
+      border-bottom: 4px solid var(--col-accent);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #fff;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--col-navy-text);
+    }
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--col-navy-text);
+    }
+    .brand-text span {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      border: 2px solid var(--col-green);
+      color: var(--col-green);
+      background: transparent;
+      padding: 0.45rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: default;
+      border-radius: var(--radius);
+      font-family: inherit;
+    }
+    .nav-tabs {
+      background: var(--col-green);
+      padding: 0 1rem;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-tabs a {
+      color: rgba(255,255,255,0.92);
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 4px solid transparent;
+    }
+    .nav-tabs a.active {
+      background: rgba(255,255,255,0.1);
+      border-bottom-color: var(--col-accent);
+      color: #fff;
+    }
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem 3rem;
+    }
+    .breadcrumb {
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .breadcrumb a {
+      color: var(--col-link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    h1.page-title {
+      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+      font-weight: 700;
+      color: var(--col-navy-text);
+      margin: 0 0 0.65rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .quick-links a {
+      display: block;
+      padding: 0.75rem 1rem;
+      background: var(--bg-soft);
+      border-left: 4px solid var(--col-accent);
+      color: var(--col-link);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+    }
+    .quick-links-foot {
+      margin: 2rem 0 1.5rem;
+    }
+    .notice-box.notice-compact {
+      padding: 0.95rem 1.1rem;
+      margin: 0 0 0.85rem;
+    }
+    .notice-box.notice-compact .notice-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--col-navy-text);
+      line-height: 1.3;
+    }
+    .notice-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem 1rem;
+      align-items: start;
+    }
+    @media (max-width: 600px) {
+      .notice-layout {
+        grid-template-columns: 1fr;
+      }
+      .violation-figure {
+        justify-self: start;
+      }
+    }
+    .notice-reason {
+      margin: 0 0 0.45rem;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .notice-price-row {
+      margin: 0 0 0.35rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--col-navy-text);
+    }
+    .notice-price-row .fine {
+      display: inline;
+      font-size: 1.35rem;
+      margin: 0;
+      vertical-align: baseline;
+    }
+    .notice-meta-line {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .notice-meta-line .plate-redacted {
+      font-size: 0.8125rem;
+    }
+    .nowrap { white-space: nowrap; }
+    .violation-figure {
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #eee;
+      flex-shrink: 0;
+      max-width: var(--violation-thumb);
+    }
+    .violation-figure img {
+      display: block;
+      width: var(--violation-thumb);
+      max-width: 100%;
+      height: auto;
+    }
+    .notice-more {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+    .notice-more summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--col-link);
+      font-size: 0.875rem;
+    }
+    .notice-more summary:hover {
+      text-decoration: underline;
+    }
+    .notice-more .notice-preamble {
+      margin-top: 0.75rem;
+    }
+    .notice-more .notice-meta {
+      margin-bottom: 0;
+    }
+
+    .notice-box {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--col-green);
+      background: #fafcfb;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .notice-meta {
+      display: grid;
+      gap: 0.35rem;
+      margin: 1rem 0;
+      font-size: 0.9375rem;
+    }
+    .notice-meta dt {
+      font-weight: 700;
+      color: var(--col-green);
+      margin-top: 0.5rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .notice-meta dd {
+      margin: 0;
+      padding-left: 0;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .fine {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--col-link);
+      margin-top: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .plate-redacted {
+      font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--col-navy-text);
+    }
+    .notice-preamble {
+      margin: 0 0 1rem;
+      padding: 0.85rem 1rem;
+      background: #fff;
+      border-left: 4px solid var(--col-accent);
+      font-size: 0.9375rem;
+      color: var(--muted);
+      max-width: 48rem;
+      line-height: 1.55;
+    }
+
+    /* Dummy payment */
+    .pay-card {
+      margin: 0 0 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,72,58,0.06);
+    }
+    .pay-card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--col-navy-text);
+    }
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+      max-width: 28rem;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--col-navy-text);
+      margin-bottom: 0.35rem;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--col-accent);
+      box-shadow: 0 0 0 3px rgba(0,134,122,0.2);
+    }
+    .field input.invalid {
+      border-color: var(--error);
+    }
+    .field .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+    .field .err {
+      font-size: 0.75rem;
+      color: var(--error);
+      margin-top: 0.25rem;
+      font-weight: 600;
+      min-height: 1.1em;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    .btn-pay {
+      margin-top: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      background: var(--col-green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+      min-width: 12rem;
+    }
+    .btn-pay:hover { background: var(--col-green-hover); }
+    .btn-pay:focus-visible {
+      outline: 3px solid var(--col-accent);
+      outline-offset: 2px;
+    }
+    .btn-pay:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 36, 28, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(3px);
+    }
+    .success-overlay.visible { display: flex; }
+    .success-dialog {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 2rem 1.75rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      border-top: 6px solid var(--col-accent);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+      font-family: inherit;
+    }
+    .success-dialog .bang {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 800;
+      color: var(--col-green);
+      margin: 0 0 1.25rem;
+      line-height: 1.25;
+    }
+    .success-dialog button {
+      font-family: inherit;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--col-green);
+      background: #fff;
+      color: var(--col-green);
+      cursor: pointer;
+    }
+    .success-dialog button:hover { background: var(--bg-soft); }
+
+    .content-body h2 {
+      font-size: 1.3125rem;
+      margin-top: 2rem;
+      margin-bottom: 0.65rem;
+      color: var(--col-navy-text);
+      font-weight: 700;
+    }
+    .content-body p, .content-body ul {
+      margin: 0 0 1rem;
+      max-width: 52rem;
+    }
+    .content-body ul { padding-left: 1.25rem; }
+    .content-body a {
+      color: var(--col-link);
+      font-weight: 600;
+      text-underline-offset: 2px;
+    }
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .thumb {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      min-height: 120px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--col-link);
+      border-radius: var(--radius);
+    }
+    footer.site-footer {
+      background: var(--col-green);
+      color: rgba(255,255,255,0.95);
+      padding: 2rem 1rem;
+      margin-top: 2rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .footer-inner a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .copyright {
+      opacity: 0.88;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.28);
+      font-size: 0.8125rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="sitelogo.svg?v=4" alt="City of London" width="38" height="52" decoding="async" />
+      <span class="brand-text">
+        <strong>City of London</strong>
+        <span>The official website for the City of London, Ontario</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="btn-outline">Menu</button>
+      <button type="button" class="btn-outline">Search</button>
+    </div>
+  </header>
+  <nav class="nav-tabs" aria-label="Primary">
+    <a href="#">Living in London</a>
+    <a href="#">Government</a>
+    <a href="#">Business and development</a>
+    <a href="#" class="active">Compliance</a>
+  </nav>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#">Home</a> / Administrative penalty
+    </nav>
+
+    <h1 class="page-title">Administrative penalty notice</h1>
+
+    <article class="notice-box notice-compact" aria-labelledby="notice-heading">
+      <div class="notice-layout">
+        <figure class="violation-figure">
+          <img
+            src="violation%20image.png?v=7"
+            alt=""
+            width="172"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="notice-body">
+          <h2 class="notice-title" id="notice-heading">Stunt driving — unsafe operation on park property</h2>
+          <p class="notice-reason"><strong>Reason:</strong> Motor vehicle operated inside Springbank Park with two passengers seated on the hood — unsafe stunt-type behaviour on City park lands.</p>
+          <p class="notice-price-row">Administrative penalty: <span class="fine">$213.00 CAD</span></p>
+          <p class="notice-meta-line"><span class="nowrap">SD-PARK-LON-20260510-07214</span> · Gurnoor Singh · Plate <span class="plate-redacted">D****29</span> · Sun May 10, 2026 7:21&nbsp;p.m. · Springbank Park</p>
+        </div>
+      </div>
+      <details class="notice-more">
+        <summary>Full notice details</summary>
+        <p class="notice-preamble">
+          Issued under the City&apos;s administrative penalty framework for offences on <strong>City-owned park property</strong>.
+          This is not a Provincial Offences Act summons; municipal timelines apply.
+        </p>
+        <dl class="notice-meta">
+          <dt>Notice number</dt>
+          <dd>SD-PARK-LON-20260510-07214</dd>
+          <dt>Notice type</dt>
+          <dd>Stunt driving / stunt-type driving warning — administrative penalty (park lands)</dd>
+          <dt>Named respondent</dt>
+          <dd>Gurnoor Singh</dd>
+          <dt>Vehicle plate (partially redacted)</dt>
+          <dd><span class="plate-redacted">D****29</span></dd>
+          <dt>Date &amp; time observed</dt>
+          <dd>Sunday, May 10, 2026 — 7:21&nbsp;p.m.</dd>
+          <dt>Location</dt>
+          <dd>Springbank Park (City park lands), London, Ontario</dd>
+          <dt>Facts summarized</dt>
+          <dd>
+            Motor vehicle operated within the park while two passengers were seated on the hood of the vehicle, creating an unsafe situation on municipal park property and a reckless / stunt-type exhibition of driving behaviour prohibited on City lands.
+          </dd>
+          <dt>Administrative penalty amount</dt>
+          <dd><span class="fine">$213.00 CAD</span></dd>
+          <dt>Payment due</dt>
+          <dd>Within 15 calendar days of the issue date (see payment options below).</dd>
+          <dt>Issue date</dt>
+          <dd>Monday, May 11, 2026</dd>
+        </dl>
+      </details>
+    </article>
+
+    <section class="pay-card" aria-labelledby="pay-heading">
+      <h2 id="pay-heading">Pay administrative penalty online</h2>
+      <form id="demo-pay-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ticket-id">Penalty notice number</label>
+            <input id="ticket-id" name="ticketId" type="text" inputmode="numeric" autocomplete="off" value="SD-PARK-LON-20260510-07214" required maxlength="36" pattern="[A-Za-z0-9\-]{6,36}" />
+            <div class="hint">Letters, numbers, and hyphens only.</div>
+            <div class="err" id="ticket-id-err" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="card-name">Name on card</label>
+            <input id="card-name" name="cardName" type="text" autocomplete="cc-name" required minlength="2" maxlength="80" />
+            <div class="hint">As printed on the card.</div>
+            <div class="err" id="card-name-err" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="card-number">Card number</label>
+            <input id="card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" required placeholder="4242 4242 4242 4242" maxlength="23" />
+            <div class="hint">Visa, Mastercard, or American Express accepted.</div>
+            <div class="err" id="card-number-err" aria-live="polite"></div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="card-exp">Expiry (MM / YY)</label>
+              <input id="card-exp" name="cardExp" type="text" inputmode="numeric" autocomplete="cc-exp" required placeholder="12 / 29" maxlength="7" />
+              <div class="err" id="card-exp-err" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="card-cvv">CVV</label>
+              <input id="card-cvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" required placeholder="123" maxlength="4" pattern="\d{3,4}" />
+              <div class="err" id="card-cvv-err" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="postal">Postal code</label>
+            <input id="postal" name="postal" type="text" autocomplete="postal-code" required placeholder="N6K 1J6" maxlength="7" />
+            <div class="hint">Canadian format A1A 1A1.</div>
+            <div class="err" id="postal-err" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="email">E-mail (confirmation)</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" maxlength="120" />
+            <div class="err" id="email-err" aria-live="polite"></div>
+          </div>
+          <button type="submit" class="btn-pay" id="btn-pay">Pay $213.00</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="quick-links quick-links-foot">
+      <a href="#">Parks &amp; facilities regulations</a>
+      <a href="#">Traffic &amp; Parking By-law</a>
+      <a href="#">Online services portal</a>
+    </div>
+
+    <div class="content-body">
+      <p>
+        Under City by-laws and delegated authority on park lands, Municipal Compliance may issue administrative penalties where operating a motor vehicle is prohibited or where stunt driving,
+        stunt-type manoeuvres, or other unsafe operation places park visitors at risk. Serious Highway Traffic Act matters may also be referred to London Police Service independently of this notice.
+      </p>
+
+      <div class="thumb-row" aria-hidden="true">
+        <div class="thumb">Parks in London — regulations</div>
+        <div class="thumb">Traffic &amp; Parking By-law — Learn more</div>
+        <div class="thumb">Online services portal — Report a concern</div>
+      </div>
+
+      <h2>Payment &amp; dispute — administrative penalty</h2>
+      <p><strong>Pay your administrative penalty</strong></p>
+      <p>
+        If you receive this type of notice, you typically have <strong>15 days</strong> to pay or request an administrative screening.
+        If no option is selected within that period, the penalty may be affirmed and additional administrative fees may apply.
+      </p>
+      <ul>
+        <li><strong>PAY ONLINE</strong> using the secure form above.</li>
+        <li>Pay by mail using cheque or money order — payable to the City Treasurer. Include the notice number. Mail to Corporation of the City of London, Municipal Compliance, PO Box 5400, London, ON N6A 4L6.</li>
+        <li>Pay in person during regular office hours at Municipal Compliance / Parking Services, 824 Dundas Street (payment drop box may be available after hours).</li>
+      </ul>
+
+      <h2>Screening request</h2>
+      <p>
+        To dispute an administrative penalty, follow the instructions on your notice and submit a screening request with ownership and identification as directed by Municipal Compliance.
+        Screenings may be completed by telephone or online according to current City procedures.
+      </p>
+
+      <h2>Traffic &amp; Parking By-law / Parks regulations</h2>
+      <p>Related municipal provisions include the Traffic and Parking By-law and park regulations governing motor vehicles on City lands.</p>
+
+      <h2>Municipal Compliance contact</h2>
+      <ul>
+        <li>Phone: 519-661-4537 Monday – Friday 8:30&nbsp;a.m. to 4:15&nbsp;p.m.</li>
+        <li>E-mail: parkingenforcement@london.ca</li>
+      </ul>
+    </div>
+  </main>
+
+  <div class="success-overlay" id="success-overlay" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-hidden="true">
+    <div class="success-dialog">
+      <p class="bang" id="success-title">Prauna fadya gya</p>
+      <button type="button" id="success-dismiss">OK</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>City of London</strong><br />
+        300 Dufferin Avenue<br />
+        519-661-CITY (2489) · 3-1-1 (within London)
+      </div>
+      <div class="footer-nav">
+        <a href="#">Living In London</a>
+        <a href="#">Government</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Privacy &amp; Terms of Use</a>
+      </div>
+      <div class="copyright">© 2026 All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("demo-pay-form");
+      var overlay = document.getElementById("success-overlay");
+      var dismiss = document.getElementById("success-dismiss");
+
+      function onlyDigits(s) {
+        return String(s || "").replace(/\D/g, "");
+      }
+
+      function luhnOk(numStr) {
+        var d = onlyDigits(numStr);
+        if (d.length < 13 || d.length > 19) return false;
+        var sum = 0;
+        var alt = false;
+        for (var i = d.length - 1; i >= 0; i--) {
+          var n = parseInt(d.charAt(i), 10);
+          if (alt) {
+            n *= 2;
+            if (n > 9) n -= 9;
+          }
+          sum += n;
+          alt = !alt;
+        }
+        return sum % 10 === 0;
+      }
+
+      function parseExpiry(raw) {
+        var m = String(raw || "").trim().match(/^(\d{2})\s*\/?\s*(\d{2})\s*$/);
+        if (!m) m = String(raw || "").replace(/\s/g, "").match(/^(\d{2})\/?(\d{2})$/);
+        if (!m) return null;
+        var mm = parseInt(m[1], 10);
+        var yy = parseInt(m[2], 10);
+        if (mm < 1 || mm > 12) return null;
+        return { mm: mm, yy: yy };
+      }
+
+      function expiryOk(raw) {
+        var p = parseExpiry(raw);
+        if (!p) return false;
+        var now = new Date();
+        var cent = now.getFullYear() >= 2000 ? 2000 : 1900;
+        var fullY = cent + p.yy;
+        if (fullY < now.getFullYear()) return false;
+        if (fullY === now.getFullYear() && p.mm < now.getMonth() + 1) return false;
+        return true;
+      }
+
+      function postalOk(raw) {
+        var s = String(raw || "").toUpperCase().replace(/\s+/g, "");
+        return /^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(s);
+      }
+
+      function setErr(id, msg, bad) {
+        var el = document.getElementById(id);
+        var inp = document.getElementById(id.replace("-err", ""));
+        if (el) el.textContent = msg || "";
+        if (inp) inp.classList.toggle("invalid", !!bad);
+      }
+
+      function formatCardInput(el) {
+        var d = onlyDigits(el.value).slice(0, 19);
+        var parts = [];
+        for (var i = 0; i < d.length; i += 4) parts.push(d.slice(i, i + 4));
+        el.value = parts.join(" ");
+      }
+
+      function formatExpiry(el) {
+        var d = onlyDigits(el.value).slice(0, 4);
+        if (d.length <= 2) el.value = d;
+        else el.value = d.slice(0, 2) + " / " + d.slice(2);
+      }
+
+      function formatPostal(el) {
+        var u = String(el.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (u.length <= 3) el.value = u;
+        else el.value = u.slice(0, 3) + " " + u.slice(3, 6);
+      }
+
+      var ticket = document.getElementById("ticket-id");
+      var cardName = document.getElementById("card-name");
+      var cardNum = document.getElementById("card-number");
+      var cardExp = document.getElementById("card-exp");
+      var cardCvv = document.getElementById("card-cvv");
+      var postal = document.getElementById("postal");
+      var email = document.getElementById("email");
+
+      cardNum.addEventListener("input", function () { formatCardInput(cardNum); });
+      cardExp.addEventListener("input", function () { formatExpiry(cardExp); });
+      postal.addEventListener("input", function () { formatPostal(postal); });
+
+      function validateAll() {
+        var ok = true;
+
+        setErr("ticket-id-err", "", false);
+        if (!/^[A-Za-z0-9\-]{6,36}$/.test((ticket.value || "").trim())) {
+          setErr("ticket-id-err", "Enter the notice number (6–36 letters, numbers, or hyphens).", true);
+          ok = false;
+        }
+
+        setErr("card-name-err", "", false);
+        var nm = (cardName.value || "").trim();
+        if (nm.length < 2 || !/^[\p{L}\s'\-\.]+$/u.test(nm)) {
+          setErr("card-name-err", "Enter the name as it appears on the card.", true);
+          ok = false;
+        }
+
+        setErr("card-number-err", "", false);
+        if (!luhnOk(cardNum.value)) {
+          setErr("card-number-err", "Please enter a valid card number.", true);
+          ok = false;
+        }
+
+        setErr("card-exp-err", "", false);
+        if (!expiryOk(cardExp.value)) {
+          setErr("card-exp-err", "Use MM / YY with a future expiry.", true);
+          ok = false;
+        }
+
+        setErr("card-cvv-err", "", false);
+        var cvv = onlyDigits(cardCvv.value);
+        if (!/^\d{3,4}$/.test(cvv)) {
+          setErr("card-cvv-err", "CVV must be 3 or 4 digits.", true);
+          ok = false;
+        }
+
+        setErr("postal-err", "", false);
+        if (!postalOk(postal.value)) {
+          setErr("postal-err", "Use a Canadian postal code like N6K 1J6.", true);
+          ok = false;
+        }
+
+        setErr("email-err", "", false);
+        if (!email.validity.valid || !(email.value || "").trim()) {
+          setErr("email-err", "Enter a valid e-mail address.", true);
+          ok = false;
+        }
+
+        return ok;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validateAll()) {
+          var firstInvalid = form.querySelector(".invalid");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        overlay.classList.add("visible");
+        overlay.setAttribute("aria-hidden", "false");
+      });
+
+      dismiss.addEventListener("click", function () {
+        overlay.classList.remove("visible");
+        overlay.setAttribute("aria-hidden", "true");
+      });
+
+      overlay.addEventListener("click", function (ev) {
+        if (ev.target === overlay) dismiss.click();
+      });
+    })();
+  </script>
+</body>
+</html>
